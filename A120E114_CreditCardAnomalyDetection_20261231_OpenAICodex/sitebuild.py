@@ -18,14 +18,7 @@ demo.launch()
 """
 Path('app.py').write_text("import csv\nrows=list(csv.DictReader(open('results.csv')))\n"+app,encoding='utf8')
 from html import escape
-lite = """<gradio-lite>
-<gradio-lite-requirements>
-huggingface-hub==0.34.4
-</gradio-lite-requirements>
-<gradio-lite-code>
-""" + escape("rows="+repr(rows)+chr(10)+app) + """
-</gradio-lite-code>
-</gradio-lite>"""
+lite = "<gradio-lite>" + escape("rows="+repr(rows)+chr(10)+app) + "</gradio-lite>"
 Path('docs/gradio.html').write_text("""<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>模型比較 | 信用卡異常偵測</title>
 <style>body{margin:4% auto;width:94%;max-width:1120px;background:#f3f6fa;color:#14324b;font:16px/1.6 system-ui}main{padding:4%;background:white;border-radius:18px}a{color:#007368}select,button{padding:10px;max-width:100%;font:inherit;border:1px solid #bdcedb;border-radius:8px}button{background:#13526b;color:white;cursor:pointer}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px;border-bottom:1px solid #dde6ee}th{background:#d8e9ef}tr.best{background:#d8f6ec}td:first-child,th:first-child{text-align:left}gradio-lite:not(:defined){display:none}</style>
@@ -51,10 +44,10 @@ document.querySelector('#start').onclick=async function(){
  this.disabled=true;
  const msg=document.querySelector('#status');
  msg.textContent='正在下載 Gradio Lite…';
- const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/@gradio/lite/dist/lite.css';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='https://gradio-lite-previews.s3.amazonaws.com/PINNED_HF_HUB/dist/lite.css';document.head.append(css);
  try{
  document.body.append(document.querySelector('#lite').content.cloneNode(true));
- await import('https://cdn.jsdelivr.net/npm/@gradio/lite/dist/lite.js');
+ await import('https://gradio-lite-previews.s3.amazonaws.com/PINNED_HF_HUB/dist/lite.js');
  msg.textContent='下方介面需另行啟動 Python。若載入失敗，仍可使用上方比較表。';
  }catch(e){msg.textContent='下載失敗，請直接使用上方比較表。';}
 };
