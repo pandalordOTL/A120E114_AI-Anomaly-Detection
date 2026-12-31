@@ -166,7 +166,7 @@ p('原始資料由課堂專案資料夾提供。本報告的金額分布取自 c
 links=[('專案網站','https://pandalordotl.github.io/agent_test/'),('原始碼','https://github.com/pandalordOTL/agent_test')]
 for j,(title,url) in enumerate(links):
  body.append(f'<w:p><w:hyperlink r:id="rId{j+3}"><w:r><w:rPr><w:color w:val="00776D"/><w:sz w:val="21"/><w:u w:val="single"/></w:rPr><w:t>{title}　{url}</w:t></w:r></w:hyperlink></w:p>')
-with ZipFile('Report.docx','w',ZIP_DEFLATED) as z:
+with ZipFile('A120E114_信用卡異常偵測_專題報告.docx','w',ZIP_DEFLATED) as z:
  put=z.writestr
  put('_rels/.rels',rel([(1,'officeDocument','word/document.xml')]))
  put('[Content_Types].xml',types([('word/'+k+'.xml','wordprocessingml.'+v) for k,v in [('document','document.main'),('footer1','footer'),('styles','styles')]]))
@@ -181,7 +181,7 @@ def box(x,y,w,h,t='',size=20,color='14314B',fill=None):
  sid+=1
  shade=f'<a:solidFill><a:srgbClr val="{fill}"/></a:solidFill>' if fill else '<a:noFill/>'
  return f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="Box {sid}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="{int(x*12700)}" y="{int(y*12700)}"/><a:ext cx="{max(1,int(w*12700))}" cy="{int(h*12700)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{shade}<a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr anchor="ctr" lIns="0" rIns="0" tIns="0" bIns="0"/><a:lstStyle/><a:p><a:r><a:rPr lang="zh-TW" sz="{size*100}"><a:solidFill><a:srgbClr val="{color}"/></a:solidFill><a:latin typeface="Calibri"/><a:ea typeface="Microsoft JhengHei"/></a:rPr><a:t>{escape(t)}</a:t></a:r></a:p></p:txBody></p:sp>'
-with ZipFile('Presentation.pptx','w',ZIP_DEFLATED) as z:
+with ZipFile('A120E114_信用卡異常偵測_成果簡報.pptx','w',ZIP_DEFLATED) as z:
  put=z.writestr
  put('_rels/.rels',rel([(1,'officeDocument','ppt/presentation.xml')]))
  files=[('ppt/presentation.xml','presentation.main'),('ppt/slideMasters/slideMaster1.xml','slideMaster'),('ppt/slideLayouts/slideLayout1.xml','slideLayout')]
